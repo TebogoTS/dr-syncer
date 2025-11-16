@@ -184,8 +184,8 @@ func syncResources(
 				continue
 			}
 
-			// Skip subresources (contains /)
-			if resource.Name != resource.SingularName && resource.SingularName != "" {
+			// Skip true subresources such as deployments/status
+			if strings.Contains(resource.Name, "/") {
 				continue
 			}
 
